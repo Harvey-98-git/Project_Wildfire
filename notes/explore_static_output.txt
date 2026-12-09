@@ -1,0 +1,87 @@
+CORINE images available: ['1990', '2000', '2006', '2012', '2018']
+
+CORINE 2012
+ bands: ['landcover']
+ resolution: 100 m
+  value at Madrid: {'landcover': 111}
+
+CORINE 2018
+ bands: ['landcover']
+ resolution: 100 m
+  value at Madrid: {'landcover': 111}
+  class codes:
+111, Artificial surfaces; urban fabric; continuous urban fabric
+112, Artificial surfaces; urban fabric; discontinuous urban fabric
+121, Artificial surfaces; industrial, commercial, and transport units; industrial or commercial units
+122, Artificial surfaces; industrial, commercial, and transport units; road and rail networks and associated land
+123, Artificial surfaces; industrial, commercial, and transport units; port areas
+124, Artificial surfaces; industrial, commercial, and transport units; airports
+131, Artificial surfaces; mine, dump, and construction sites; mineral extraction sites
+132, Artificial surfaces; mine, dump, and construction sites; dump sites
+133, Artificial surfaces; mine, dump, and construction sites; construction sites
+141, Artificial surfaces; artificial, non-agricultural vegetated areas; green urban areas
+142, Artificial surfaces; artificial, non-agricultural vegetated areas; sport and leisure facilities
+211, Agricultural areas; arable land; non-irrigated arable land
+212, Agricultural areas; arable land; permanently irrigated land
+213, Agricultural areas; arable land; rice fields
+221, Agricultural areas; permanent crops; vineyards
+222, Agricultural areas; permanent crops; fruit trees and berry plantations
+223, Agricultural areas; permanent crops; olive groves
+231, Agricultural areas; pastures; pastures
+241, Agricultural areas; heterogeneous agricultural areas; annual crops associated with permanent crops
+242, Agricultural areas; heterogeneous agricultural areas; complex cultivation patterns
+243, Agricultural areas; heterogeneous agricultural areas; land principally occupied by agriculture, with significant areas of natural vegetation
+244, Agricultural areas; heterogeneous agricultural areas; agro-forestry areas
+311, Forest and semi natural areas; forests; broad-leaved forest
+312, Forest and semi natural areas; forests; coniferous forest
+313, Forest and semi natural areas; forests; mixed forest
+321, Forest and semi natural areas; scrub and/or herbaceous vegetation associations; natural grasslands
+322, Forest and semi natural areas; scrub and/or herbaceous vegetation associations; moors and heathland
+323, Forest and semi natural areas; scrub and/or herbaceous vegetation associations; sclerophyllous vegetation
+324, Forest and semi natural areas; scrub and/or herbaceous vegetation associations; transitional woodland-shrub
+331, Forest and semi natural areas; open spaces with little or no vegetation; beaches, dunes, sands
+332, Forest and semi natural areas; open spaces with little or no vegetation; bare rocks
+333, Forest and semi natural areas; open spaces with little or no vegetation; sparsely vegetated areas
+334, Forest and semi natural areas; open spaces with little or no vegetation; burnt areas
+335, Forest and semi natural areas; open spaces with little or no vegetation; glaciers and perpetual snow
+411, Wetlands; inland wetlands; inland marshes
+412, Wetlands; inland wetlands; peat bogs
+421, Wetlands; maritime wetlands; salt marshes
+422, Wetlands; maritime wetlands; salines
+423, Wetlands; maritime wetlands; intertidal flats
+511, Water bodies; inland waters; water courses
+512, Water bodies; inland waters; water bodies
+521, Water bodies; marine waters; coastal lagoons
+522, Water bodies; marine waters; estuaries
+523, Water bodies; marine waters; sea and ocean
+
+SRTM
+ bands: ['elevation']
+ resolution: 93 m
+  value at Madrid: {'elevation': 603}
+
+GPW images available: ['gpw_v4_population_density_rev11_2000_30_sec', 'gpw_v4_population_density_rev11_2005_30_sec', 'gpw_v4_population_density_rev11_2010_30_sec', 'gpw_v4_population_density_rev11_2015_30_sec', 'gpw_v4_population_density_rev11_2020_30_sec']
+
+GPW 2020
+ bands: ['population_density']
+ resolution: 928 m
+  value at Madrid: {'population_density': 6176.46875}
+
+LSIB country names containing 'Spa' or 'Port': ['Spain (Canary Is)', 'Portugal (Madeira Is)', 'Spain (Africa)', 'Portugal (Azores)', 'Portugal', 'Spain']
+
+Trial forest fraction on 9 km grid:
+  shape: (11, 11)  nodata: None  transform: | 0.10, 0.00,-4.55|
+| 0.00,-0.10, 41.05|
+| 0.00, 0.00, 1.00|
+  min/max: 0.0 0.7460118
+[[0.13 0.06 0.17 0.06 0.05 0.05 0.57 0.65 0.38 0.34 0.34]
+ [0.34 0.28 0.1  0.04 0.15 0.46 0.55 0.49 0.2  0.3  0.1 ]
+ [0.2  0.25 0.22 0.08 0.75 0.7  0.53 0.47 0.18 0.17 0.03]
+ [0.15 0.01 0.11 0.62 0.48 0.35 0.31 0.18 0.25 0.18 0.02]
+ [0.14 0.22 0.3  0.38 0.54 0.26 0.37 0.38 0.23 0.16 0.01]
+ [0.2  0.46 0.59 0.34 0.36 0.2  0.15 0.45 0.15 0.01 0.01]
+ [0.45 0.44 0.56 0.48 0.31 0.16 0.2  0.02 0.   0.   0.06]
+ [0.63 0.46 0.52 0.3  0.09 0.09 0.03 0.   0.   0.05 0.11]
+ [0.4  0.16 0.48 0.04 0.   0.02 0.07 0.   0.02 0.05 0.18]
+ [0.12 0.04 0.04 0.01 0.   0.01 0.01 0.   0.01 0.02 0.02]
+ [0.   0.   0.   0.01 0.   0.   0.   0.01 0.03 0.06 0.03]]
