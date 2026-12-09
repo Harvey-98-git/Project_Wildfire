@@ -37,7 +37,6 @@
 ## Catch-up summary: 19 Nov – 7 Dec 2026
 (Written 7 Dec. No log entries were made during this period as extension granted and work halted due to external circumstances)
 
-
 - Region: mainland Spain. Reason: far more fires than the UK, less cloudccoverage, longer fire periods and greater biome diversity  so enough fire examples to learn from.
 - Data chosen:
   - ERA5-Land daily weather (0.1 degrees, ~9 km grid) via Google Earth Engine
@@ -59,5 +58,10 @@
 - Deadline extended to 23 Dec.
 - Created RedOne account and used provided LLm to gain insight on assignment criteria further and verify whether my plan contained too much for assignment 1 but I am sticking with it
 
-
-##
+## 8–9 Dec 2026
+- Committed the original ERA5 script as it was, before changing it, so the history shows how it developed.
+- Fixed a bug: `months = [2017]` put a number in the list of datasets and broke the merge; changed to `months = []`.
+- Extended the script to the 8 ERA5-Land bands needed for the 20 variables, 2012–2024, over the box around mainland Spain.
+- Download kept stopping with Earth Engine 503 (service unavailable) errors. Rewrote it: half-month requests, retries with increasing waits, resume after a crash, sea cells as NaN, compressed output. Restarted from 2012.
+- Added references.md; updated this log.
+- Next: static layers script, FIRMS fire data, build the combined table.
