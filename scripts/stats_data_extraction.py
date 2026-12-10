@@ -78,11 +78,12 @@ for name in layers:
                               "crs_transform": grid, "format": "GEO_TIFF"})
 
     # Earth Engine sometimes gives 503 errors, so try a few times
+    # Earth Engine sometimes fails, so try a few times and print why
     for attempt in range(5):
         r = requests.get(url, timeout=600)
-        if r.status_code == 200:
+        if r.ok:                                       # True if the download worked
             break
-        print(f"{name}: error {r.status_code}, attempting again")
+        print(f"{name} failed: {r.text[:300]}")        # Earth Engine's reason (first 300 characters)
         time.sleep(60)
     r.raise_for_status()
 
