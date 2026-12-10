@@ -1,15 +1,16 @@
 """
 Download static layers for mainland Spain from Google Earth Engine, averaged onto
-the ERA5-Land 0.1 deg (9 km) grid, and save them in one NetCDF file.
-
+the ERA5-Land 0.1 deg (~9 km) grid, and save them in one NetCDF file.
 
 Checked with scripts/test_static_variables_ee.py
-
-where variables are from: 
 - land cover fractions: CORINE 2012 and 2018 (100 m)
 - elevation and slope: SRTM (90 m)
-- population density: GPW v4.11, 2020 /1km
-- fraction of each cell inside Spain: LSIB borders
+- population density: GPW v4.11, 2020 (~1 km)
+- fraction of each cell inside Spain: LSIB borders (used later to keep only Spain)
+
+Earth Engine refused to average 100 m data over the whole box in one request
+("Reprojection output too large (12377x10953 pixels)"), so each layer is
+downloaded in 4 x 4 tiles and joined back together.
 """
 import os
 os.environ["CPL_LOG"] = "/dev/null"      # hides the harmless GeoTIFF warning
@@ -26,7 +27,13 @@ ee.Initialize(project="project-wildfire-516715")   # my project ID on EE
 os.makedirs("data/raw/static/tmp", exist_ok=True)
 
 grid = [0.1, 0, -180.05, 0, -0.1, 90.05]                # same grid as ERA5-Land
-box = ee.Geometry.Rectangle([-9.5, 35.9, 3.4, 43.9])    # same box as the ERA5 download
+
+# Tile edges, split 4 x 4. Top edge is 44.1 to match the ERA5 grid (83 rows: 44.1 to 35.9)
+lon_edges = [-9.5, -6.2, -2.9, 0.4, 3.4]
+lat_edges = [35.9, 37.9, 39.9, 41.9, 44.1]
+
+# ERA5 file, so the static layers end up on exactly the same cells
+era = xr.open_dataset("data/raw/era5land_spain/era5land_spain_2012.nc")
 
 
 def to_9km(img):
@@ -36,7 +43,34 @@ def to_9km(img):
             .reproject(crs="EPSG:4326", crsTransform=grid))
 
 
-# ---- Make a 1 km / 100 m / 90 m image for each layer ----
+def download_tile(img, region, path):
+    # download one tile (skip if already downloaded) and return it with lat/lon
+    if not os.path.exists(path):
+        url = img.getDownloadURL({"region": region, "crs": "EPSG:4326",
+                                  "crs_transform": grid, "format": "GEO_TIFF"})
+        for attempt in range(5):                       # Earth Engine sometimes fails, so retry
+            r = requests.get(url, timeout=600)
+            if r.ok:
+                break
+            print(f"  {path} failed: {r.text[:300]}")
+            time.sleep(60)
+        r.raise_for_status()
+        with open(path + ".part", "wb") as f:          # write to a temporary name first
+            f.write(r.content)
+        os.rename(path + ".part", path)                # only a complete file gets the real name
+
+    with rasterio.open(path) as src:
+        data = src.read(1).astype("float32")
+        t = src.transform
+    data[data == -9999] = np.nan                       # -9999 -> NaN (no data)
+
+    # lat/lon of each cell centre: edge + cell size x (index + half a cell)
+    lats = np.round(t.f + t.e * (np.arange(data.shape[0]) + 0.5), 2)
+    lons = np.round(t.c + t.a * (np.arange(data.shape[1]) + 0.5), 2)
+    return xr.DataArray(data, coords={"lat": lats, "lon": lons}, dims=["lat", "lon"])
+
+
+# ---- Make an image for each layer ----
 layers = {}
 
 # Land cover: 1 if the pixel is that type, 0 if not -> averaging gives the fraction
@@ -69,38 +103,29 @@ layers["spain_frac"] = (ee.Image.constant(1).clip(spain).unmask(0)
                         .reproject(crs="EPSG:4326", scale=1000))
 
 
-# ---- Download each layer on the 9 km grid ----
+# ---- Download each layer in tiles, join them, match to the ERA5 grid ----
 ds = xr.Dataset()
 
 for name in layers:
     img = to_9km(layers[name]).unmask(-9999)          # mark sea / missing cells as -9999
-    url = img.getDownloadURL({"region": box, "crs": "EPSG:4326",
-                              "crs_transform": grid, "format": "GEO_TIFF"})
 
-    # Earth Engine sometimes gives 503 errors, so try a few times
-    # Earth Engine sometimes fails, so try a few times and print why
-    for attempt in range(5):
-        r = requests.get(url, timeout=600)
-        if r.ok:                                       # True if the download worked
-            break
-        print(f"{name} failed: {r.text[:300]}")        # Earth Engine's reason (first 300 characters)
-        time.sleep(60)
-    r.raise_for_status()
+    pieces = []
+    for i in range(len(lon_edges) - 1):
+        for j in range(len(lat_edges) - 1):
+            # each tile is one cell bigger on every side, so neighbouring tiles overlap
+            # and no cell on a shared edge can be missed; combine_first drops the duplicates
+            tile = ee.Geometry.Rectangle([lon_edges[i] - 0.1, lat_edges[j] - 0.1,
+                                          lon_edges[i + 1] + 0.1, lat_edges[j + 1] + 0.1])
+            path = f"data/raw/static/tmp/{name}_{i}{j}.tif"
+            pieces.append(download_tile(img, tile, path))
 
-    path = f"data/raw/static/tmp/{name}.tif"
-    with open(path, "wb") as f:
-        f.write(r.content)
+    # join the tiles (cells on shared edges appear in both, with the same values)
+    joined = pieces[0]
+    for piece in pieces[1:]:
+        joined = joined.combine_first(piece)
 
-    with rasterio.open(path) as src:
-        data = src.read(1).astype("float32")
-        t = src.transform
-    data[data == -9999] = np.nan                       # -9999 -> NaN (no data)
-
-    # lat/lon of each cell centre: edge + cell size x (index + half a cell)
-    lats = np.round(t.f + t.e * (np.arange(data.shape[0]) + 0.5), 2)
-    lons = np.round(t.c + t.a * (np.arange(data.shape[1]) + 0.5), 2)
-
-    ds[name] = xr.DataArray(data, coords={"lat": lats, "lon": lons}, dims=["lat", "lon"])
+    # keep exactly the same cells as the weather data (NaN if a cell were missing)
+    ds[name] = joined.reindex(lat=era.lat, lon=era.lon, method="nearest", tolerance=0.001)
     print(name, "done")
 
 
@@ -110,4 +135,5 @@ ds.to_netcdf("data/raw/static/static_spain_9km.nc")
 print(ds)
 
 for name in ds.data_vars:
-    print(name, "min", float(ds[name].min()), "max", float(ds[name].max()))
+    print(name, "min", float(ds[name].min()), "max", float(ds[name].max()),
+          "NaN", round(float(ds[name].isnull().mean()) * 100, 1), "%")
