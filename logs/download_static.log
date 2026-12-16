@@ -1,0 +1,50 @@
+nohup: ignoring input
+forest_frac_2012 done
+shrub_frac_2012 done
+grass_frac_2012 done
+crop_frac_2012 done
+built_frac_2012 done
+forest_frac_2018 done
+shrub_frac_2018 done
+grass_frac_2018 done
+crop_frac_2018 done
+built_frac_2018 done
+elevation_m done
+slope_deg done
+pop_density done
+spain_frac done
+<xarray.Dataset> Size: 606kB
+Dimensions:           (lat: 83, lon: 130)
+Coordinates:
+  * lat               (lat) float64 664B 44.1 44.0 43.9 43.8 ... 36.1 36.0 35.9
+  * lon               (lon) float64 1kB -9.5 -9.4 -9.3 -9.2 ... 3.1 3.2 3.3 3.4
+Data variables: (12/14)
+    forest_frac_2012  (lat, lon) float32 43kB nan nan nan nan ... nan nan nan
+    shrub_frac_2012   (lat, lon) float32 43kB nan nan nan nan ... nan nan nan
+    grass_frac_2012   (lat, lon) float32 43kB nan nan nan nan ... nan nan nan
+    crop_frac_2012    (lat, lon) float32 43kB nan nan nan nan ... nan nan nan
+    built_frac_2012   (lat, lon) float32 43kB nan nan nan nan ... nan nan nan
+    forest_frac_2018  (lat, lon) float32 43kB nan nan nan nan ... nan nan nan
+    ...                ...
+    crop_frac_2018    (lat, lon) float32 43kB nan nan nan nan ... nan nan nan
+    built_frac_2018   (lat, lon) float32 43kB nan nan nan nan ... nan nan nan
+    elevation_m       (lat, lon) float32 43kB nan nan nan ... 1.043e+03 929.0
+    slope_deg         (lat, lon) float32 43kB nan nan nan ... 7.362 7.877 5.466
+    pop_density       (lat, lon) float32 43kB nan nan nan ... 72.14 69.46 162.2
+    spain_frac        (lat, lon) float32 43kB nan nan nan nan ... 0.0 0.0 0.0
+Attributes:
+    source:   CORINE 2012/2018, SRTM 90 m, GPW v4.11 2020, LSIB 2017; average...
+forest_frac_2012 min 0.0 max 0.9719623327255249 NaN 23.8 %
+shrub_frac_2012 min 0.0 max 0.9099550247192383 NaN 23.8 %
+grass_frac_2012 min 0.0 max 0.916216254234314 NaN 23.8 %
+crop_frac_2012 min 0.0 max 1.0 NaN 23.8 %
+built_frac_2012 min 0.0 max 0.959918737411499 NaN 23.8 %
+forest_frac_2018 min 0.0 max 0.9683946371078491 NaN 23.8 %
+shrub_frac_2018 min 0.0 max 0.9099550247192383 NaN 23.8 %
+grass_frac_2018 min 0.0 max 0.8971139788627625 NaN 23.8 %
+crop_frac_2018 min 0.0 max 1.0 NaN 23.8 %
+built_frac_2018 min 0.0 max 0.960554838180542 NaN 23.8 %
+elevation_m min -2.952191114425659 max 2488.402099609375 NaN 31.2 %
+slope_deg min 0.448915958404541 max 42.16558074951172 NaN 31.2 %
+pop_density min 0.0 max 18301.755859375 NaN 31.1 %
+spain_frac min 0.0 max 1.0 NaN 1.2 %

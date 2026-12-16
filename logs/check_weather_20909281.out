@@ -1,0 +1,232 @@
+cpu-bind=MASK - bp1-compute189, task  0  0 [378076]: mask 0x100000001 set
+Year 2012 
+
+Days in file: 366 out of 366
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 253.394 max 310.868 missing 33.8 %
+temperature_2m_max min 255.25 max 320.335 missing 33.8 %
+dewpoint_temperature_2m min 244.297 max 297.274 missing 33.8 %
+u_component_of_wind_10m min -12.508 max 12.664 missing 33.8 %
+v_component_of_wind_10m min -13.39 max 11.82 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.114 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.516 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.057 max 0.513 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2013 
+
+Days in file: 365 out of 365
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 259.008 max 306.955 missing 33.8 %
+temperature_2m_max min 260.92 max 315.146 missing 33.8 %
+dewpoint_temperature_2m min 251.718 max 296.399 missing 33.8 %
+u_component_of_wind_10m min -11.976 max 13.988 missing 33.8 %
+v_component_of_wind_10m min -13.616 max 13.97 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.113 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.515 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.059 max 0.514 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2014 
+
+Days in file: 365 out of 365
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 259.012 max 308.091 missing 33.8 %
+temperature_2m_max min 260.818 max 317.361 missing 33.8 %
+dewpoint_temperature_2m min 252.804 max 296.409 missing 33.8 %
+u_component_of_wind_10m min -12.492 max 14.34 missing 33.8 %
+v_component_of_wind_10m min -13.757 max 11.979 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.108 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.516 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.059 max 0.516 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2015 
+
+Days in file: 365 out of 365
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 259.057 max 307.976 missing 33.8 %
+temperature_2m_max min 261.211 max 317.441 missing 33.8 %
+dewpoint_temperature_2m min 252.05 max 297.682 missing 33.8 %
+u_component_of_wind_10m min -12.369 max 13.274 missing 33.8 %
+v_component_of_wind_10m min -14.456 max 12.044 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.144 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.515 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.058 max 0.514 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2016 
+
+Days in file: 366 out of 366
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 260.485 max 308.537 missing 33.8 %
+temperature_2m_max min 261.642 max 318.323 missing 33.8 %
+dewpoint_temperature_2m min 255.411 max 296.466 missing 33.8 %
+u_component_of_wind_10m min -11.648 max 12.401 missing 33.8 %
+v_component_of_wind_10m min -13.474 max 10.3 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.149 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.515 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.058 max 0.514 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2017 
+
+Days in file: 365 out of 365
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 258.34 max 309.737 missing 33.8 %
+temperature_2m_max min 261.047 max 318.398 missing 33.8 %
+dewpoint_temperature_2m min 251.981 max 297.452 missing 33.8 %
+u_component_of_wind_10m min -15.347 max 13.645 missing 33.8 %
+v_component_of_wind_10m min -13.58 max 11.566 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.11 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.515 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.058 max 0.513 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2018 
+
+Days in file: 365 out of 365
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 260.072 max 309.843 missing 33.8 %
+temperature_2m_max min 262.711 max 318.969 missing 33.8 %
+dewpoint_temperature_2m min 253.167 max 297.503 missing 33.8 %
+u_component_of_wind_10m min -13.383 max 13.054 missing 33.8 %
+v_component_of_wind_10m min -13.33 max 13.027 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.091 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.515 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.059 max 0.515 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2019 
+
+Days in file: 365 out of 365
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 260.565 max 308.612 missing 33.8 %
+temperature_2m_max min 261.799 max 318.766 missing 33.8 %
+dewpoint_temperature_2m min 254.018 max 297.006 missing 33.8 %
+u_component_of_wind_10m min -12.533 max 15.212 missing 33.8 %
+v_component_of_wind_10m min -12.506 max 12.517 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.138 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.515 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.058 max 0.515 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2020 
+
+Days in file: 366 out of 366
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 261.08 max 308.37 missing 33.8 %
+temperature_2m_max min 264.873 max 317.661 missing 33.8 %
+dewpoint_temperature_2m min 256.06 max 297.459 missing 33.8 %
+u_component_of_wind_10m min -12.756 max 15.725 missing 33.8 %
+v_component_of_wind_10m min -11.485 max 12.758 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.121 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.515 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.056 max 0.514 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2021 
+
+Days in file: 365 out of 365
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 260.125 max 309.79 missing 33.8 %
+temperature_2m_max min 263.038 max 318.854 missing 33.8 %
+dewpoint_temperature_2m min 256.277 max 297.464 missing 33.8 %
+u_component_of_wind_10m min -12.348 max 12.933 missing 33.8 %
+v_component_of_wind_10m min -13.719 max 12.902 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.168 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.515 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.058 max 0.515 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2022 
+
+Days in file: 365 out of 365
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 262.414 max 309.393 missing 33.8 %
+temperature_2m_max min 264.764 max 317.988 missing 33.8 %
+dewpoint_temperature_2m min 253.39 max 298.206 missing 33.8 %
+u_component_of_wind_10m min -12.937 max 11.601 missing 33.8 %
+v_component_of_wind_10m min -12.866 max 13.535 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.095 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.516 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.058 max 0.515 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2023 
+
+Days in file: 365 out of 365
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 257.937 max 311.759 missing 33.8 %
+temperature_2m_max min 261.735 max 320.3 missing 33.8 %
+dewpoint_temperature_2m min 255.591 max 298.141 missing 33.8 %
+u_component_of_wind_10m min -14.28 max 14.656 missing 33.8 %
+v_component_of_wind_10m min -14.21 max 10.098 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.111 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.515 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.056 max 0.513 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+Year 2024 
+
+Days in file: 366 out of 366
+Missing days: []
+Repeated days: 0
+Same lat as 2012: True
+Same lon as 2012: True
+temperature_2m min 262.419 max 310.412 missing 33.8 %
+temperature_2m_max min 264.905 max 319.058 missing 33.8 %
+dewpoint_temperature_2m min 254.712 max 298.031 missing 33.8 %
+u_component_of_wind_10m min -11.623 max 12.329 missing 33.8 %
+v_component_of_wind_10m min -11.74 max 12.31 missing 33.8 %
+total_precipitation_sum min 0.0 max 0.117 missing 33.8 %
+volumetric_soil_water_layer_1 min 0.014 max 0.513 missing 33.8 %
+volumetric_soil_water_layer_2 min 0.058 max 0.512 missing 33.8 %
+Missing cells per day: smallest 3647 largest 3647 (should be the same)
+Cell-days with dewpoint above temperature: 0
+
+Madrid 2013 average temperature
+  January: 5.1 C
+  July:    26.8 C
+2013 total rain
+  Santiago de Compostela: 1467 mm
+  Almeria:                0 mm
+
+Saved figures/check_weather_one_day.png
+Saved figures/check_weather_madrid.png

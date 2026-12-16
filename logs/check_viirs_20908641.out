@@ -1,0 +1,97 @@
+cpu-bind=MASK - bp1-compute189, task  0  0 [376385]: mask 0x100000001 set
+File: /user/home/es23367/Project_Wildfire/data/raw/Firms/fire_archive_SV-C2_860902.csv
+ file_size_mb  memory_mb   rows  columns  duplicate_rows
+     20.07181  35.009232 250065       15               0
+               type  nans  unique_values        min         max       range        mean     median         std  text_first   text_last
+column                                                                                                                                
+latitude    float64     0         164106   27.72394    43.70945    15.98551   39.936636   41.20451    3.920946         NaN         NaN
+longitude   float64     0         177058  -18.15035     4.27205    22.42240   -5.347439   -5.65702    4.433970         NaN         NaN
+brightness  float64     0           6400  208.00000   367.00000   159.00000  325.906676  327.64000   21.497213         NaN         NaN
+scan        float64     0             49    0.32000     0.80000     0.48000    0.461761    0.44000    0.089703         NaN         NaN
+track       float64     0             43    0.36000     0.78000     0.42000    0.487151    0.45000    0.119714         NaN         NaN
+acq_date        str     0           5231        NaN         NaN         NaN         NaN        NaN         NaN  2012-01-20  2026-08-31
+acq_time      int64     0            417   30.00000  1520.00000  1490.00000  645.194301  300.00000  541.082495         NaN         NaN
+satellite       str     0              1        NaN         NaN         NaN         NaN        NaN         NaN        SNPP        SNPP
+instrument      str     0              1        NaN         NaN         NaN         NaN        NaN         NaN        SNPP        SNPP
+confidence      str     0              3        NaN         NaN         NaN         NaN        NaN         NaN           h           n
+version       int64     0              1    2.00000     2.00000     0.00000    2.000000    2.00000    0.000000         NaN         NaN
+bright_t31  float64     0          10851  217.70000   387.35000   169.65000  292.188030  290.05000   14.280079         NaN         NaN
+frp         float64     0           9337    0.00000  2042.23000  2042.23000   12.838157    3.29000   36.447731         NaN         NaN
+daynight        str     0              2        NaN         NaN         NaN         NaN        NaN         NaN           D           N
+type          int64     0              4    0.00000     3.00000     3.00000    0.464495    0.00000    0.847573         NaN         NaN
+
+Saved: outputs/checks/fire_archive_SV-C2_860902_file_summary.csv
+Saved: outputs/checks/fire_archive_SV-C2_860902_column_summary.csv
+Location:
+
+Mainland: 229665
+Balearics: 641
+Canaries: 19587
+Anywhere else: 172
+Dates:
+
+First date: 2012-01-20  Last date: 2026-08-31
+Detections per year:
+acq_date
+2012    21518
+2013    13940
+2014    12805
+2015    14961
+2016    13718
+2017    19924
+2018     9735
+2019    14335
+2020    10987
+2021    26157
+2022    22065
+2023    12439
+2024     8381
+2025    30751
+2026    18349
+Detections after 2024 (to be cut): 49100
+Times:
+
+Hours range: 0 to 15
+Bad minutes (60 or more): 0
+Detections per hour (UTC) split by day/night flag:
+daynight      D      N
+acq_time              
+0             0   1678
+1             0  51314
+2             0  71199
+3             0  26817
+11         1819      0
+12        34563      0
+13        46270      0
+14        15539      0
+15          866      0
+Confidence: 
+
+confidence
+n    222427
+h     15366
+l     12272
+
+===== Type =====
+(0 = vegetation fire, 1 = volcano, 2 = other static land source, 3 = offshore)
+type
+0    192193
+1        28
+2     57406
+3       438
+Cells with the most fire days (type 0 only): 
+
+cell_lat  cell_lon
+39.9      -3.7        445
+41.2       1.2        392
+37.2      -6.9        339
+28.6      -17.9       272
+40.6       0.5        271
+43.5      -5.8        245
+38.7      -4.1        225
+37.4      -5.9        219
+43.5      -5.7        204
+38.7      -4.0        204
+
+Saved FIIRMS_per_year.csv and FIIRMS_busiest_cells.csv in outputs/checks
+Saved figures/check_FIIRMS_map.png and figures/check_FIIRMS_counts.png
