@@ -65,3 +65,70 @@
 - Download kept stopping with Earth Engine 503 (service unavailable) errors. Rewrote it: half-month requests, retries with increasing waits, resume after a crash, sea cells as NaN, compressed output. Restarted from 2012.
 - Added references.md; updated this log.
 - Next: static layers script, FIRMS fire data, build the combined table.
+
+
+## 12 Dec 26
+- Downloaded FIRMS VIIRS SUOMI C2 in .csv format through NASA site and used scp command to transfer to BP work folder ith 1Tb storage 
+- Data collected from 2012-2024, archived data (thoroughly processed and cleaned on NASA's behalf) which passes twice a day (13:30 & 01:30)
+- Resolution is 375 x 375 at nadir (directly above SUOMI NPP satellite) and stretches the further away (approx 800m)  which is incorporated into the .csv with also a confidence column that could be used to flag false positives in assignment 2
+- Rows are recorded if a fire is detected within the resolution box so can be any size below the resolution
+- NOTE: SUOMI NPP satellite mission ended 2 Nov 26 and has been replaced by the NOAA-20/21 satelltie but the VIIRS tool for fire detection remains same on satellites and so transitioning will not be an issue for future data thus we can train on 2012-24
+- Using Microsofts Data Wrangler extension to view data and also terminal for LINUX practice
+- How VIIRS fire detection works:
+1) VIIRS = Visible Infrared Imaging Radiometer
+2) Scans per pixel the wavelength of light returned to the satellite 
+3) Fire produces shorter wavelength at higher K through Wiens law, compared to normal vegetation, and so bands of infrared detection rises more than other bands indicating fire 
+4) Flags pixels above threshold while also comparing to neighbours for less obvious fires
+5) Masks clouds, water and sun glint which can cause falso positives and therefore VIIRS is unable to give fire size and temperature only a point wise detection
+
+- Built FIIRMS_check.py to ensure .csv gives expected data ranges and mainland spain outline and ran succesfully
+- Built check_CSV as a generic function script in src folder
+
+
+## 13 Dec 26
+- Quickly built check_era5.py script to do same pre analysis of the data and if it is what we expect to see, this is the refernce dataset and we also did most independant cleaning in earth engine e.g. -9999 to NaNs etc
+- Succesful run with madrid avg temp fluctuation across each year as expected and figure soutputted in figures folder
+- One point to note was that era 5 turns cells with more sea than land into entirely sea cells, meaning coastal regions have no weather and fires are not able to de betected there, for now I ill leave this but this was why Almeria returned 0mm which is something to compensate for in assignment 2 some how I think
+
+## 15-16 Dec 26
+- Building `build_table.py` script
+- Ran ERA 5 check across 13 years downloaded (same grid acros each yer and sea cells marked as NaN) so now all 3 datasets individually cehcked before combining
+- installed polars, zarr, scipy in wildfire venv
+- Looked up and found not able to run interactive sessions, srun, so just keeping to submitting several mini batches as scripts are built
+- Fire VIIRS dataset: 250,065 raw --> 148,208 cleaned (up to 2024, kept low confidence for assignment 1, Balearics removed)
+- Era 5 and static dataset keeps same time zone, UTC so no conversion needed and grid orientation checked
+- Higher dimensional data for convLSTM stored as a .zarr cube with 30 day incriment
+- data also stored as .parquet file for SVM, randomforest, and logistic regression
+- `src/measure.py` function script created and used to measure peak memory, time and file size and will be used for method analysis
+
+- `Full build details:`
+1. 24,618,023 rows (5219 cells x 4717 days)
+2. 0 missing valeus (as expected)
+3. fire occurence = 0.202%
+4. 49sec on 1 core
+5. approx 1.4Gb / year
+6. peak memory usage = 6.2Gb
+7. stored disk storage - table = 738Mb, cube = 750Mb
+
+- running this script in full reuired no parallelisation across da
+
+
+## 17 Dec 26
+- checked loading table:
+1. removed jan month 2012 to allow warm up period fo 30 days since rain accumulation variable and lets all data run from the same start
+2. fires max in 2017 and lowest in 2024 - saved to figures folder
+3. loading the table requires 3x more memory than it size
+
+- Decided to run scaling of data via days rather than using regions alognside days --> matches how data grows in real time 
+- Training pool: 2012-2023 in random nested incriments of 20, 60, 200, 600, 2000, 4352 days (roughly log scaling)
+- Testing pool: all of 2024
+- Training not randomly split like most methods use when learning of rows of dataset --> neighbouring cells and days are often nearly identical which can falsely increase accuracy (data leakage)
+- wrote `src/load_data.py`:
+1. fixed seed = 50
+2. nested random days
+3. scan_parquet uses lazy loading --> doesnt load all data just what is needed after specifying through plolars collect() function --> lets us keep memory measurement reflective as otherwise peak memory would have the whole table size incorporated into memory AND FASTER 
+
+- save_result.py script in src folder
+
+
+
