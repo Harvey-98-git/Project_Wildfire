@@ -16,12 +16,12 @@ cd $SLURM_SUBMIT_DIR
 
 SCRIPT=scripts/logistic_regression.py
 
-
+python -u $SCRIPT 600 1
 python -u $SCRIPT 600 2
 python -u $SCRIPT 600 3
-
+python -u $SCRIPT 2000 1
 python -u $SCRIPT 2000 2
 python -u $SCRIPT 2000 3
-
+python -u $SCRIPT 4352 1
 python -u $SCRIPT 4352 2
 python -u $SCRIPT 4352 3
