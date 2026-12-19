@@ -16,7 +16,7 @@ import polars as pl
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
-
+from sklearn.metrics import roc_auc_score, average_precision_score
 
 sys.path.append("src")
 from measure import measure, peak_memory_mb
@@ -28,10 +28,11 @@ print("Logistic regression \n cores:", cores, "\n training days:", n_days)
 # 1. training and test rows
 t0 = time.time()
 
-x_train, y_train = load_rows(pick_training_days(n_days)) # from src/load_data.py script 
-x_test, y_test = load_rows(pick_test_days(365))
+X_train, y_train = load_rows(pick_training_days(n_days)) # from src/load_data.py script 
+X_test, y_test = load_rows(pick_test_days(365))
 
 measure("load training + test rows", t0)
+
 # Useful checks for me to know my data is suitable 
 """
 print("Training rows:", len(y_train), " \n fire rows:", y_train.sum())
@@ -50,9 +51,38 @@ print("dtype:", x_test.dtype)
 
 # 2. train
 t0 = time.time()
+# standardise features ti improve model performance
 scaler = StandardScaler()               # each feature to mean 0, spread 1 (learned from training rows only)
-x_train = scaler.fit_transform(x_train)
+X_train_scaled = scaler.fit_transform(X_train)
 model = LogisticRegression(class_weight="balanced", max_iter=1000)   # rare fire rows count as much as the rest
-model.fit(x_train, y_train)
+
+model.fit(X_train_scaled, y_train)
 fit_s = measure("fit", t0)
 print("iterations used:", model.n_iter_[0], "of 1000")    
+
+
+# 3. predict the test year and score it
+t0 = time.time()
+X_test_scaled = scaler.transform(X_test)                # scale 2024 with the TRAINING mean and spread
+p_test = model.predict_proba(X_test_scaled)[:, 1]     
+predict_s = measure("predict", t0)
+
+roc = roc_auc_score(y_test, p_test)              # 0.5 = guessing, 1 = perfect
+pr = average_precision_score(y_test, p_test)     # guessing = the fire rate
+
+# print("ROC-AUC:", round(roc, 3), " PR-AUC:", round(pr, 4), " fire rate:", round(y_test.mean(), 4))
+# print("mean predicted p:", round(p_test.mean(), 3))     
+# print("train std:", X_train_scaled.std(axis=0).round(3))      
+# print("train mean:", X_train_scaled.mean(axis=0).round(3))  
+# print("test mean:", X_test_scaled.mean(axis=0).round(2))   
+
+# 4. save one row of results in this job's own file
+result = {
+    "method": "logreg", "n_days": n_days, "cores": cores,
+    "fit_s": fit_s, "predict_s": predict_s, "peak_mb": peak_memory_mb(),
+    "roc_auc": roc, "pr_auc": pr, "total_s": time.time() - START}
+
+
+results_file = "outputs/results/logreg_" + os.environ["SLURM_JOB_ID"] + ".csv"
+pl.DataFrame([result]).write_csv(results_file)
+print("Saved to", results_file)
