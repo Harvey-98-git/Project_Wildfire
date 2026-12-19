@@ -11,25 +11,26 @@ FEATURES = ["temp_mean_C", "temp_max_C", "rel_humidity", "wind_speed", "rain_mm"
 
 LABEL = "fire_tomorrow"
 
-SEED = 50         # any number works; keeping it fixed means the same random days every time
+SEED = 16042005       # kept constant --> my birthday for quick recall
 
 
 def all_days(first, last):
     # every date from first to last 
+
     return np.arange(np.datetime64(first), np.datetime64(last) + 1)
 
 
 def pick_training_days(n_days):
 
-    pool = all_days("2012-02-01", "2023-12-31")
+    pool = all_days("2012-02-01", "2023-12-31") # training pool we are sticking to
     np.random.seed(SEED)
     np.random.shuffle(pool)          # shuffles the days in place
     return pool[:n_days]
 
 
-def pick_test_days(n_days=60):
+def pick_test_days(n_days):
 
-    pool = all_days("2024-01-01", "2024-12-30")
+    pool = all_days("2024-01-01", "2024-12-30") # testing pool of one year to allow us to get quick accuracy values
     np.random.seed(SEED)
     np.random.shuffle(pool)
     return pool[:n_days]

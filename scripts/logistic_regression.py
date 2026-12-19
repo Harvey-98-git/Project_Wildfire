@@ -22,8 +22,10 @@ sys.path.append("src")
 from measure import measure, peak_memory_mb
 from load_data import pick_training_days, pick_test_days, load_rows
 
-n_days = 20                 
-print("Logistic regression \n cores:", cores, "\n training days:", n_days)
+n_days = int(sys.argv[1])          # training days from the command line
+run = sys.argv[2]                  # run number from command line
+print("Logistic regression \n cores:", cores, "\n training days:", n_days)             
+
 
 # 1. training and test rows
 t0 = time.time()
@@ -32,12 +34,11 @@ X_train, y_train = load_rows(pick_training_days(n_days)) # from src/load_data.py
 X_test, y_test = load_rows(pick_test_days(365))
 
 measure("load training + test rows", t0)
-
-# Useful checks for me to know my data is suitable 
-"""
 print("Training rows:", len(y_train), " \n fire rows:", y_train.sum())
 print("Test rows:", len(y_test), " \n fire rows:", y_test.sum())
 
+# Useful checks for me to know my data is suitable 
+"""
 print("shape train:", x_train.shape)      
 print("shape test:", x_test.shape)          
 
@@ -51,9 +52,10 @@ print("dtype:", x_test.dtype)
 
 # 2. train
 t0 = time.time()
-# standardise features ti improve model performance
+# standardise features to improve model performance
 scaler = StandardScaler()               # each feature to mean 0, spread 1 (learned from training rows only)
 X_train_scaled = scaler.fit_transform(X_train)
+del X_train                             # copy removed from memory
 model = LogisticRegression(class_weight="balanced", max_iter=1000)   # rare fire rows count as much as the rest
 
 model.fit(X_train_scaled, y_train)
@@ -64,13 +66,14 @@ print("iterations used:", model.n_iter_[0], "of 1000")
 # 3. predict the test year and score it
 t0 = time.time()
 X_test_scaled = scaler.transform(X_test)                # scale 2024 with the TRAINING mean and spread
+del X_test                                              # copy no longer needed frees up memory
 p_test = model.predict_proba(X_test_scaled)[:, 1]     
 predict_s = measure("predict", t0)
 
-roc = roc_auc_score(y_test, p_test)              # 0.5 = guessing, 1 = perfect
+roc = roc_auc_score(y_test, p_test)             
 pr = average_precision_score(y_test, p_test)     # guessing = the fire rate
 
-# print("ROC-AUC:", round(roc, 3), " PR-AUC:", round(pr, 4), " fire rate:", round(y_test.mean(), 4))
+print("ROC-AUC:", round(roc, 3), "| PR-AUC:", round(pr, 4), " fire rate:", round(y_test.mean(), 4))
 # print("mean predicted p:", round(p_test.mean(), 3))     
 # print("train std:", X_train_scaled.std(axis=0).round(3))      
 # print("train mean:", X_train_scaled.mean(axis=0).round(3))  
@@ -83,6 +86,6 @@ result = {
     "roc_auc": roc, "pr_auc": pr, "total_s": time.time() - START}
 
 
-results_file = "outputs/results/logreg_" + os.environ["SLURM_JOB_ID"] + ".csv"
+results_file = "outputs/results/logreg_" + str(n_days) + "days_run" + run + ".csv"
 pl.DataFrame([result]).write_csv(results_file)
 print("Saved to", results_file)
