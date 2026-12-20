@@ -11,7 +11,7 @@ FEATURES = ["temp_mean_C", "temp_max_C", "rel_humidity", "wind_speed", "rain_mm"
 
 LABEL = "fire_tomorrow"
 
-SEED = 16042005       # kept constant --> my birthday for quick recall
+SEED = 50     # 
 
 
 def all_days(first, last):
